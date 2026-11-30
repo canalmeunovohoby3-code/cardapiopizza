@@ -1,14 +1,14 @@
 # Cardápio Digital — Pizzaria
 
-Cardápio digital mobile-first com carrinho, montagem de pizza (sabores, tamanho e borda),
-promoção automática de segunda/terça/quarta e fechamento do pedido pelo WhatsApp.
+Cardápio digital mobile-first com carrinho, montagem de pizza (tamanho, até 2 sabores
+meio a meio e borda), combo e fechamento do pedido pelo WhatsApp.
 
 ## Stack
 
 - **Next.js 16** (App Router) + **React 19**
 - **TypeScript**
 - **Tailwind CSS v4**
-- Sem backend, sem banco de dados e sem login. Página 100% estática.
+- Sem login. Cadastro simples de clientes por telefone via Supabase (opcional).
 
 ## Como rodar
 
@@ -28,7 +28,7 @@ Acesse `http://localhost:3000`.
 | `npm run start` | Sobe o build de produção |
 | `npm run lint` | ESLint |
 | `npm run typecheck` | Checagem de tipos |
-| `npm run check:logic` | Verifica preços, promoção e mensagem do WhatsApp |
+| `npm run check:logic` | Verifica preços, limites de sabores e mensagem do WhatsApp |
 
 ## Configuração (o que alterar)
 
@@ -45,11 +45,8 @@ Quase tudo se edita em **dois lugares**, sem mexer nos componentes:
 - Sabores salgados e doces
 - Refrigerantes (2L e latas)
 
-### `src/data/promotions.ts`
-- Dias da promoção, tamanho participante, brinde e quantidade por pizza
-
 ### Pasta `src/lib/`
-Regras de negócio puras: preços, promoção, formatação e mensagem do WhatsApp.
+Regras de negócio puras: preços, formatação e mensagem do WhatsApp.
 
 ### Imagens dos produtos
 Enquanto não há fotos reais, o cardápio usa uma **arte ilustrada de identidade
@@ -145,12 +142,11 @@ adicionar depois só vale após redeploy). Se o console do site mostrar
 
 ## Regras implementadas
 
-- Pizza 35 cm: **12 pedaços**, **R$ 60,00**, **até 3 sabores**.
+- Pizza 35 cm: **12 pedaços**, **R$ 60,00**, **até 2 sabores (meio a meio)**.
 - Pizza 25 cm Brotinho: **4 pedaços**, **R$ 40,00**, **1 sabor**.
 - Bordas cobradas à parte — Catupiry R$ 8, Cheddar R$ 8 e Chocolate R$ 10 —
   somadas automaticamente ao valor da pizza.
-- Promoção seg/ter/qua: na compra de 1 pizza de 35 cm, 1 Guaraná Kuat 2L grátis
-  (o brinde é calculado automaticamente e nunca é cobrado). A seção da promoção
-  e o selo nos cards aparecem **apenas** nesses dias, sem enganar o cliente.
+- Combo Família: pizza grande 35 cm (até 2 sabores) + brotinho de chocolate +
+  Coca-Cola 2L por **R$ 89,90**.
 - Subtotal + taxa de entrega (R$ 7,00) + total recalculados em tempo real.
 - Pedido formatado e enviado pelo WhatsApp oficial (`https://wa.me/...`).

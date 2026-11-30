@@ -31,7 +31,7 @@ export const pizzaSizes: PizzaSize[] = [
     name: "Pizza 35 cm",
     shortLabel: "35 cm",
     slices: 12,
-    maxFlavors: 3,
+    maxFlavors: 2,
     price: 60,
   },
   {
@@ -261,7 +261,8 @@ export const navigationCategories: NavigationCategory[] = [
   { id: "bordas", label: "Bordas", emoji: "🧀" },
 ];
 
-export const pizzaSectionNote = "Todas as pizzas acompanham azeitona.";
+export const pizzaSectionNote =
+  "Todas as pizzas acompanham azeitona. A pizza de 35 cm pode ser meio a meio (até 2 sabores).";
 
 /** Todos os sabores em um único mapa, para consultas por id. */
 export const flavorsById: Record<string, Flavor> = Object.fromEntries(

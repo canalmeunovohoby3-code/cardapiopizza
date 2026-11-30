@@ -109,14 +109,6 @@ export interface ComboCartItem {
 
 export type CartItem = PizzaCartItem | DrinkCartItem | ComboCartItem;
 
-export interface PromoGift {
-  id: string;
-  name: string;
-  emoji: string;
-  quantity: number;
-  unitPrice: 0;
-}
-
 export interface OrderSummary {
   subtotal: number;
   deliveryFee: number;

@@ -12,7 +12,6 @@ interface PizzaSectionProps {
   category: FlavorCategory;
   flavors: Flavor[];
   note?: string;
-  isPromoActive: boolean;
   /** Marca a primeira foto como prioritária (LCP) quando houver foto real. */
   priorityFirst?: boolean;
   onSelectFlavor: (category: FlavorCategory, sizeId: PizzaSizeId, flavorId?: string) => void;
@@ -26,7 +25,6 @@ export function PizzaSection({
   category,
   flavors,
   note,
-  isPromoActive,
   priorityFirst = false,
   onSelectFlavor,
   onSelectSize,
@@ -73,7 +71,6 @@ export function PizzaSection({
             key={flavor.id}
             flavor={flavor}
             index={index}
-            isPromoActive={isPromoActive}
             priority={priorityFirst && index === 0}
             onSelect={(flavorId, sizeId) => onSelectFlavor(category, sizeId, flavorId)}
           />

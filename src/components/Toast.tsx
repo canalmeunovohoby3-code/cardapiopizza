@@ -7,7 +7,7 @@ import { cn } from "@/lib/cn";
 export interface ToastData {
   id: number;
   message: string;
-  tone?: "success" | "promo" | "info";
+  tone?: "success" | "info";
 }
 
 interface ToastProps {
@@ -27,11 +27,9 @@ export function Toast({ toast, onClose }: ToastProps) {
         role="status"
         className={cn(
           "anim-rise-in pointer-events-auto flex max-w-[92vw] items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold shadow-float",
-          toast.tone === "promo"
-            ? "bg-brand-yellow text-ink"
-            : toast.tone === "info"
-              ? "bg-white text-ink ring-1 ring-line"
-              : "bg-ink text-white",
+          toast.tone === "info"
+            ? "bg-white text-ink ring-1 ring-line"
+            : "bg-ink text-white",
         )}
       >
         {toast.message}

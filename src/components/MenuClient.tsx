@@ -5,7 +5,6 @@ import { useCallback, useEffect, useState } from "react";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { CategoryNav } from "@/components/CategoryNav";
-import { PromoBanner } from "@/components/PromoBanner";
 import { CombosSection } from "@/components/CombosSection";
 import { PizzaSection } from "@/components/PizzaSection";
 import { DrinksSection } from "@/components/DrinksSection";
@@ -27,7 +26,6 @@ import {
   saltyFlavors,
   sweetFlavors,
 } from "@/data/menu";
-import { weekdayGiftPromotion } from "@/data/promotions";
 import { trackMetaEvent } from "@/lib/meta-pixel";
 import type {
   CartItem,
@@ -55,8 +53,6 @@ export function MenuClient() {
   const {
     itemCount,
     summary,
-    gifts,
-    isPromoActive,
     hydrated,
     addPizza,
     editPizza,
@@ -197,7 +193,6 @@ export function MenuClient() {
         return;
       }
 
-      const earnsGift = isPromoActive && input.sizeId === "grande";
       addPizza({ category: modal.category, ...input });
       const flavorNames = input.flavorIds
         .map((id) => flavorsById[id]?.name)
@@ -213,14 +208,9 @@ export function MenuClient() {
         num_items: input.quantity,
       });
       setModal(null);
-      showToast(
-        earnsGift
-          ? `🎁 Você ganhou um ${weekdayGiftPromotion.gift.name}!`
-          : "Adicionado ao carrinho",
-        earnsGift ? "promo" : "success",
-      );
+      showToast("Adicionado ao carrinho", "success");
     },
-    [modal, editPizza, editCombo, addPizza, addCombo, isPromoActive, showToast],
+    [modal, editPizza, editCombo, addPizza, addCombo, showToast],
   );
 
   const handleAddDrink = useCallback(
@@ -280,8 +270,6 @@ export function MenuClient() {
 
       <main className="pb-28">
         <Hero />
-        {/* A promoção só entra no cardápio nos dias permitidos (seg/ter/qua). */}
-        {isPromoActive ? <PromoBanner /> : null}
 
         <div id="cardapio" className="scroll-mt-36">
           <CombosSection onSelect={openComboModal} />
@@ -292,7 +280,6 @@ export function MenuClient() {
             category="salgada"
             flavors={saltyFlavors}
             note={pizzaSectionNote}
-            isPromoActive={isPromoActive}
             priorityFirst
             onSelectFlavor={openFlavorModal}
             onSelectSize={(category, sizeId) => openFlavorModal(category, sizeId)}
@@ -303,8 +290,7 @@ export function MenuClient() {
             emoji="🍫"
             category="doce"
             flavors={sweetFlavors}
-            note="Massa tradicional com creme de leite. Escolha 1 sabor no brotinho ou até 3 na pizza de 35 cm."
-            isPromoActive={isPromoActive}
+            note="Massa tradicional com creme de leite. Brotinho com 1 sabor ou pizza de 35 cm meio a meio (até 2 sabores)."
             onSelectFlavor={openFlavorModal}
             onSelectSize={(category, sizeId) => openFlavorModal(category, sizeId)}
           />
@@ -321,7 +307,6 @@ export function MenuClient() {
         <CartBar
           itemCount={itemCount}
           total={summary.total}
-          hasGift={gifts.length > 0}
           onOpen={() => setCartOpen(true)}
         />
       ) : null}
@@ -340,7 +325,6 @@ export function MenuClient() {
           initialEdgeId={modal.edgeId}
           initialQuantity={modal.quantity}
           editing={Boolean(modal.editingUid)}
-          isPromoActive={isPromoActive}
           onClose={() => setModal(null)}
           onConfirm={handleConfirmFlavor}
         />

@@ -7,7 +7,6 @@ import {
   useEffect,
   useMemo,
   useState,
-  useSyncExternalStore,
   type ReactNode,
 } from "react";
 
@@ -18,11 +17,9 @@ import type {
   ComboCartItem,
   OrderSummary,
   PizzaCartItem,
-  PromoGift,
 } from "@/types";
 import { createUid } from "@/lib/id";
 import { getOrderSummary, getPizzaUnitPrice, getItemCount } from "@/lib/pricing";
-import { getPromoGifts, isPromotionDay } from "@/lib/promotions";
 import { loadCart, saveCart } from "@/lib/cart-storage";
 
 interface AddPizzaInput {
@@ -54,8 +51,6 @@ interface CartContextValue {
   hydrated: boolean;
   itemCount: number;
   summary: OrderSummary;
-  gifts: PromoGift[];
-  isPromoActive: boolean;
   addPizza: (input: AddPizzaInput) => void;
   editPizza: (uid: string, input: EditPizzaInput) => void;
   addDrink: (drink: DrinkProduct, quantity?: number) => void;
@@ -87,25 +82,6 @@ export function CartProvider({ children }: { children: ReactNode }) {
     if (!hydrated) return;
     saveCart(items);
   }, [items, hydrated]);
-
-  // Dia da promoção lido do relógio do dispositivo, sem quebrar a
-  // hidratação (servidor usa `false`, cliente usa a data real).
-  const subscribe = useCallback(() => () => {}, []);
-  const getSnapshot = useCallback(() => {
-    const forced = process.env.NEXT_PUBLIC_FORCE_PROMO;
-    if (forced === "on") return true;
-    if (forced === "off") return false;
-    return isPromotionDay(new Date());
-  }, []);
-  const getServerSnapshot = useCallback(
-    () => process.env.NEXT_PUBLIC_FORCE_PROMO === "on",
-    [],
-  );
-  const isPromoActive = useSyncExternalStore(
-    subscribe,
-    getSnapshot,
-    getServerSnapshot,
-  );
 
   const addPizza = useCallback((input: AddPizzaInput) => {
     const quantity = Math.max(1, Math.round(input.quantity));
@@ -246,11 +222,6 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const clearCart = useCallback(() => setItems([]), []);
 
-  const gifts = useMemo(
-    () => getPromoGifts(items, isPromoActive),
-    [items, isPromoActive],
-  );
-
   const summary = useMemo(
     () => getOrderSummary(items, pizzeria.delivery.fee),
     [items],
@@ -264,8 +235,6 @@ export function CartProvider({ children }: { children: ReactNode }) {
       hydrated,
       itemCount,
       summary,
-      gifts,
-      isPromoActive,
       addPizza,
       editPizza,
       addDrink,
@@ -280,8 +249,6 @@ export function CartProvider({ children }: { children: ReactNode }) {
       hydrated,
       itemCount,
       summary,
-      gifts,
-      isPromoActive,
       addPizza,
       editPizza,
       addDrink,

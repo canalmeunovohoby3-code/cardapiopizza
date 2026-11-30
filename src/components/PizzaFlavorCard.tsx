@@ -1,15 +1,12 @@
 "use client";
 
 import { ProductArt } from "@/components/art/ProductArt";
-import { GiftIcon } from "@/components/Icons";
 import { pizzaSizes } from "@/data/menu";
-import { weekdayGiftPromotion } from "@/data/promotions";
 import { formatBRL } from "@/lib/format";
 import type { Flavor, PizzaSizeId } from "@/types";
 
 interface PizzaFlavorCardProps {
   flavor: Flavor;
-  isPromoActive: boolean;
   index: number;
   priority?: boolean;
   onSelect: (flavorId: string, sizeId: PizzaSizeId) => void;
@@ -17,7 +14,6 @@ interface PizzaFlavorCardProps {
 
 export function PizzaFlavorCard({
   flavor,
-  isPromoActive,
   index,
   priority = false,
   onSelect,
@@ -55,13 +51,6 @@ export function PizzaFlavorCard({
             Brotinho · {formatBRL(brotinho.price)}
           </span>
         </div>
-
-        {isPromoActive ? (
-          <p className="mt-2.5 inline-flex items-center gap-1.5 self-start rounded-xl bg-brand-yellow-soft px-3 py-1.5 text-[11px] font-bold text-ink">
-            <GiftIcon className="h-3.5 w-3.5" />
-            {weekdayGiftPromotion.badge} na {grande.shortLabel}
-          </p>
-        ) : null}
 
         <div className="mt-auto flex gap-2 pt-3">
           <button

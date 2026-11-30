@@ -2,18 +2,16 @@ import { pizzeria } from "@/data/config";
 import { edgeById } from "@/data/menu";
 import { formatBRL } from "@/lib/format";
 import { describeItem, paymentLabels } from "@/lib/order";
-import type { CartItem, CheckoutCustomer, OrderSummary, PromoGift } from "@/types";
+import type { CartItem, CheckoutCustomer, OrderSummary } from "@/types";
 
 interface BuildOrderMessageInput {
   items: CartItem[];
-  gifts: PromoGift[];
   summary: OrderSummary;
   customer: CheckoutCustomer;
 }
 
 export function buildOrderMessage({
   items,
-  gifts,
   summary,
   customer,
 }: BuildOrderMessageInput): string {
@@ -46,15 +44,6 @@ export function buildOrderMessage({
     }
     lines.push("");
   });
-
-  gifts.forEach((gift) => {
-    const prefix = gift.quantity > 1 ? `${gift.quantity}x ` : "";
-    lines.push(`🎁 ${prefix}${gift.name} — GRÁTIS`);
-  });
-
-  if (gifts.length > 0) {
-    lines.push("");
-  }
 
   lines.push(`*Subtotal:* ${formatBRL(summary.subtotal)}`);
   lines.push(`*Entrega:* ${formatBRL(summary.deliveryFee)}`);

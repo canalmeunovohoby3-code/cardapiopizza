@@ -6,11 +6,10 @@ import { formatBRL } from "@/lib/format";
 interface CartBarProps {
   itemCount: number;
   total: number;
-  hasGift: boolean;
   onOpen: () => void;
 }
 
-export function CartBar({ itemCount, total, hasGift, onOpen }: CartBarProps) {
+export function CartBar({ itemCount, total, onOpen }: CartBarProps) {
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 px-3 pt-2 pb-safe">
       <div className="mx-auto max-w-5xl">
@@ -34,7 +33,7 @@ export function CartBar({ itemCount, total, hasGift, onOpen }: CartBarProps) {
               Carrinho ({itemCount})
             </span>
             <span className="block truncate text-xs text-white/85">
-              {hasGift ? "🎁 Você tem um brinde!" : "Toque para ver seu pedido"}
+              Toque para ver seu pedido
             </span>
           </span>
 

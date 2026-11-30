@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 
 import { CartItemRow } from "@/components/CartItemRow";
-import { CartIcon, CloseIcon, GiftIcon } from "@/components/Icons";
+import { CartIcon, CloseIcon } from "@/components/Icons";
 import { useCart } from "@/context/CartContext";
 import { formatBRL } from "@/lib/format";
 import type { CartItem } from "@/types";
@@ -18,7 +18,6 @@ interface CartDrawerProps {
 export function CartDrawer({ open, onClose, onEdit, onCheckout }: CartDrawerProps) {
   const {
     items,
-    gifts,
     summary,
     itemCount,
     updateQuantity,
@@ -111,30 +110,6 @@ export function CartDrawer({ open, onClose, onEdit, onCheckout }: CartDrawerProp
                 />
               ))}
             </ul>
-
-            {gifts.map((gift) => (
-              <div
-                key={gift.id}
-                className="my-3 flex items-center gap-3 rounded-2xl border border-brand-green/30 bg-brand-green-soft p-3"
-              >
-                <span aria-hidden="true" className="text-2xl">
-                  {gift.emoji}
-                </span>
-                <div className="min-w-0 flex-1">
-                  <p className="font-display text-sm font-bold text-ink">
-                    {gift.quantity > 1 ? `${gift.quantity}x ` : ""}
-                    {gift.name}
-                  </p>
-                  <p className="inline-flex items-center gap-1 text-[11px] font-semibold text-brand-green">
-                    <GiftIcon className="h-3.5 w-3.5" />
-                    Brinde da promoção — não é cobrado
-                  </p>
-                </div>
-                <span className="shrink-0 rounded-full bg-brand-green px-2.5 py-1 text-[11px] font-extrabold text-white">
-                  GRÁTIS
-                </span>
-              </div>
-            ))}
 
             <button
               type="button"

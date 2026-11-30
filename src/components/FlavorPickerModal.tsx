@@ -4,7 +4,7 @@ import { useState } from "react";
 
 import { Modal } from "@/components/Modal";
 import { QuantityStepper } from "@/components/QuantityStepper";
-import { CheckIcon, CloseIcon, GiftIcon } from "@/components/Icons";
+import { CheckIcon, CloseIcon } from "@/components/Icons";
 import { ProductArt } from "@/components/art/ProductArt";
 import {
   edgeById,
@@ -14,7 +14,6 @@ import {
   saltyFlavors,
   sweetFlavors,
 } from "@/data/menu";
-import { weekdayGiftPromotion } from "@/data/promotions";
 import { cn } from "@/lib/cn";
 import { formatBRL } from "@/lib/format";
 import type { EdgeId, FlavorCategory, PizzaSizeId } from "@/types";
@@ -32,7 +31,6 @@ interface FlavorPickerModalProps {
   initialEdgeId?: EdgeId;
   initialQuantity?: number;
   editing?: boolean;
-  isPromoActive: boolean;
   onClose: () => void;
   onConfirm: (input: {
     sizeId: PizzaSizeId;
@@ -54,7 +52,6 @@ export function FlavorPickerModal({
   initialEdgeId = "sem",
   initialQuantity = 1,
   editing = false,
-  isPromoActive,
   onClose,
   onConfirm,
 }: FlavorPickerModalProps) {
@@ -70,7 +67,7 @@ export function FlavorPickerModal({
 
   const effectiveSizeId: PizzaSizeId = isCombo ? "grande" : sizeId;
   const size = pizzaSizeById[effectiveSizeId];
-  const maxFlavors = isCombo ? 3 : size.maxFlavors;
+  const maxFlavors = size.maxFlavors;
 
   const unitPrice = isCombo
     ? comboPrice ?? size.price
@@ -254,7 +251,7 @@ export function FlavorPickerModal({
           <p className="mt-1 text-xs text-ink-soft">
             {maxFlavors === 1
               ? "Escolha apenas 1 sabor."
-              : `Você pode escolher até ${maxFlavors} sabores na mesma pizza.`}
+              : `Escolha até ${maxFlavors} sabores (meio a meio).`}
           </p>
 
           <ul className="mt-2 space-y-2">
@@ -327,13 +324,6 @@ export function FlavorPickerModal({
           </span>
           {selectedNames.length > 0 ? selectedNames.join(" + ") : "nenhum selecionado"}
         </p>
-
-        {isPromoActive && !isCombo && sizeId === "grande" ? (
-          <p className="mb-2 inline-flex items-center gap-1.5 rounded-xl bg-brand-yellow-soft px-3 py-1.5 text-[11px] font-bold text-ink">
-            <GiftIcon className="h-3.5 w-3.5" />
-            Esta pizza ganha {weekdayGiftPromotion.gift.name} grátis
-          </p>
-        ) : null}
 
         <div className="flex items-center justify-between gap-3">
           <span className="text-xs font-semibold text-ink">Quantidade</span>

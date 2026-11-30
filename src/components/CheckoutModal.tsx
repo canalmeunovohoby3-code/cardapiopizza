@@ -72,7 +72,7 @@ function formatCep(value: string): string {
 }
 
 export function CheckoutModal({ onClose }: CheckoutModalProps) {
-  const { items, gifts, summary, itemCount, clearCart } = useCart();
+  const { items, summary, itemCount, clearCart } = useCart();
   // Fonte dos dados do cliente: SEMPRE o Supabase (não usamos localStorage).
   const [customer, setCustomer] = useState<CheckoutCustomer>(emptyCustomer);
   const [errors, setErrors] = useState<CheckoutErrors>({});
@@ -195,7 +195,7 @@ export function CheckoutModal({ onClose }: CheckoutModalProps) {
     }
 
     // 1) Monta a mensagem com o carrinho ainda cheio.
-    const message = buildOrderMessage({ items, gifts, summary, customer });
+    const message = buildOrderMessage({ items, summary, customer });
     const url = buildWhatsAppUrl(WHATSAPP_NUMBER, message);
     // 2) Abre o WhatsApp...
     openWhatsApp(WHATSAPP_NUMBER, message);
@@ -259,15 +259,6 @@ export function CheckoutModal({ onClose }: CheckoutModalProps) {
           </dt>
           <dd className="font-semibold text-ink">{formatBRL(summary.subtotal)}</dd>
         </div>
-        {gifts.map((gift) => (
-          <div key={gift.id} className="flex justify-between">
-            <dt className="text-ink-soft">
-              🎁 {gift.quantity > 1 ? `${gift.quantity}x ` : ""}
-              {gift.name}
-            </dt>
-            <dd className="font-semibold text-brand-green">GRÁTIS</dd>
-          </div>
-        ))}
         <div className="flex justify-between">
           <dt className="text-ink-soft">Taxa de entrega</dt>
           <dd className="font-semibold text-ink">{formatBRL(summary.deliveryFee)}</dd>
