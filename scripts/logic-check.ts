@@ -1,3 +1,4 @@
+import { pizzeria } from "@/data/config";
 import { pizzaSizeById } from "@/data/menu";
 import { normalizePhone } from "@/lib/customers";
 import { formatBRL } from "@/lib/format";
@@ -37,11 +38,12 @@ const coca: CartItem = {
   unitPrice: 15,
 };
 
-// 2) Subtotal 83 / entrega 7 / total 90
-const summary = getOrderSummary([pizza, coca], 7);
+// 2) Subtotal 83 / entrega 10 / total 93
+check("taxa de entrega configurada = 10", pizzeria.delivery.fee === 10);
+const summary = getOrderSummary([pizza, coca], pizzeria.delivery.fee);
 check("subtotal = 83", summary.subtotal === 83, summary);
-check("entrega = 7", summary.deliveryFee === 7);
-check("total = 90", summary.total === 90);
+check("entrega = 10", summary.deliveryFee === 10);
+check("total = 93", summary.total === 93);
 
 // 3) Limite de sabores: 35 cm = até 2 (meio a meio); brotinho = 1
 check("pizza 35 cm até 2 sabores", pizzaSizeById.grande.maxFlavors === 2);
@@ -78,8 +80,8 @@ check("contém borda catupiry", message.includes("Borda: Catupiry — R$ 8,00"))
 check("contém pizza 60", message.includes("1x Pizza 35 cm — R$ 60,00"));
 check("contém coca 15", message.includes("1x Coca-Cola 2L — R$ 15,00"));
 check("contém subtotal 83", message.includes("*Subtotal:* R$ 83,00"));
-check("contém entrega 7", message.includes("*Entrega:* R$ 7,00"));
-check("contém TOTAL 90", message.includes("*TOTAL:* R$ 90,00"));
+check("contém entrega 10", message.includes("*Entrega:* R$ 10,00"));
+check("contém TOTAL 93", message.includes("*TOTAL:* R$ 93,00"));
 check("contém endereço", message.includes("Rua X, 123") && message.includes("Bairro: Centro"));
 check("contém pagamento Pix", message.includes("*Pagamento:* Pix"));
 check("contém observação", message.includes("Sem cebola."));

@@ -148,5 +148,5 @@ adicionar depois só vale após redeploy). Se o console do site mostrar
   somadas automaticamente ao valor da pizza.
 - Combo Família: pizza grande 35 cm (até 2 sabores) + brotinho de chocolate +
   Coca-Cola 2L por **R$ 89,90**.
-- Subtotal + taxa de entrega (R$ 7,00) + total recalculados em tempo real.
+- Subtotal + taxa de entrega (R$ 10,00) + total recalculados em tempo real.
 - Pedido formatado e enviado pelo WhatsApp oficial (`https://wa.me/...`).

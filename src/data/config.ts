@@ -20,7 +20,7 @@ export const pizzeria = {
   },
   delivery: {
     city: "Toledo - PR",
-    fee: 7,
+    fee: 10,
     headline: "Entregamos em toda a cidade de Toledo - PR.",
   },
 } as const;
